@@ -1,4 +1,4 @@
-# Automatic PDF Tagging – v0.6.64
+# Automatic PDF Tagging 
 
 A Windows-based application that automatically adds accessibility tags to PDF documents while preserving their original appearance.
 
