@@ -1,0 +1,9 @@
+fastapi==0.128.2
+uvicorn[standard]==0.48.0
+python-multipart==0.0.29
+pypdf==5.9.0
+pdfplumber==0.11.9
+PyMuPDF==1.26.7
+pypdfium2==5.8.0
+Pillow==12.3.0
+opencv-python-headless==5.1.0.95

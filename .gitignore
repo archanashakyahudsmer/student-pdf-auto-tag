@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+workspace/**
+!workspace/.gitkeep
+.env
+tests
+demo
+docs

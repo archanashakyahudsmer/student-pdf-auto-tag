@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Automatic PDF Tagging</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">AT</div>
+      <div>
+        <div class="eyebrow">LOCAL WINDOWS APPLICATION · v0.6.64</div>
+        <h1>Automatic PDF Tagging</h1>
+        <p class="subtitle">Upload an untagged PDF and download its newly tagged PDF.</p>
+      </div>
+      <div class="local-pill checking" id="backend-pill"><span class="pulse"></span><span id="backend-pill-text">Checking local engine…</span></div>
+    </header>
+
+    <div id="connection-notice" class="notice error hidden" role="alert" aria-live="assertive">
+      <div class="notice-icon">!</div>
+      <div>
+        <strong id="connection-title">Local tagging engine is unavailable</strong>
+        <p id="connection-message">Run start_windows.bat and keep its Command Prompt window open. Do not open web/index.html directly.</p>
+      </div>
+    </div>
+
+    <main>
+      <section class="upload-card panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">PDF TAGGING</div>
+            <h2>Upload your untagged PDF</h2>
+            <p>The application adds PDF accessibility structure to a new copy. Your original file is never overwritten.</p>
+          </div>
+        </div>
+
+        <form id="upload-form">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input id="file-input" type="file" accept=".pdf,application/pdf" />
+            <div class="upload-icon">↑</div>
+            <div class="drop-title">Drop your PDF here</div>
+            <div class="drop-subtitle">or <span>browse PDF</span></div>
+            <div class="file-types">PDF only · Maximum 100 MB</div>
+          </label>
+          <div id="selected-file" class="selected-file hidden"></div>
+          <div class="form-actions">
+            <button id="process-button" type="submit" class="primary-button" disabled>Generate Tagged PDF <span>→</span></button>
+            <div class="privacy-note"><span class="lock-icon">▣</span> Processed locally · No cloud uploads</div>
+          </div>
+        </form>
+      </section>
+
+      <section id="job-panel" class="panel job-panel hidden" aria-live="polite">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">PROCESSING</div>
+            <h2 id="job-title">Tagging your PDF</h2>
+            <p id="job-message">Preparing document…</p>
+          </div>
+          <div id="job-status" class="status-chip">Queued</div>
+        </div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        <div id="job-spinner" class="spinner-row"><span class="spinner"></span><span>Detecting content and generating PDF tags…</span></div>
+        <div id="download-area" class="download-row hidden">
+          <a id="download-button" class="download-button" href="#">Download Tagged PDF ↓</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Automatic PDF Tagging</span>
+      <span>Runs on this Windows computer · PDF output only</span>
+    </footer>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

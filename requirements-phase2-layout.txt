@@ -1,0 +1,5 @@
+# Minimal, isolated Phase 2.1 benchmark environment.
+# Install a matching PaddlePaddle CPU/GPU runtime first, then this file.
+PyMuPDF==1.26.7
+Pillow>=10.0
+paddleocr==3.8.0
